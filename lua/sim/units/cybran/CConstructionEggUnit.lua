@@ -57,6 +57,7 @@ CConstructionEggUnit = ClassUnit(CStructureUnit) {
         -- The hatch animation is played by a dummy unit. The egg itself has to go right away as its icon, life bar
         -- and selection box would otherwise get in the way of the unit that hatched.
         local shell = CreateUnitHPR('ZXA0004', self.Army, pos[1], pos[2], pos[3], 0, 0, 0) --[[@as ZXA0004]]
+        shell:SetOrientation(self:GetOrientation(), true)
         shell:Hatch(bp)
 
         self:Destroy()
